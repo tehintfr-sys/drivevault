@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveVault – Premium Dashcams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1A6FD4;
+  --blue-dark:#1558A8;
+  --bg:#050A12;
+  --bg2:#0D1B2A;
+  --bg3:#071526;
+  --text:#FFFFFF;
+  --text2:rgba(255,255,255,0.7);
+  --text3:rgba(255,255,255,0.4);
+  --border:rgba(26,111,212,0.2);
+  --border2:rgba(26,111,212,0.4);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* ANNOUNCEMENT BAR */
+.announce{background:var(--blue);padding:10px;text-align:center;font-size:13px;font-weight:500;letter-spacing:1px}
+.announce a{color:#fff;text-decoration:underline;margin-left:8px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(5,10,18,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:#fff;display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:32px;height:32px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:10px 24px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.nav-cta:hover{background:var(--blue-dark)}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;align-items:center;padding:80px 40px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(26,111,212,0.15) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(26,111,212,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,111,212,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:24px;background:rgba(26,111,212,0.08)}
+.hero-badge span{width:6px;height:6px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:0.9;letter-spacing:2px;margin-bottom:16px}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:40px;max-width:480px}
+.hero-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:16px 36px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-secondary{color:var(--text2);font-size:15px;font-weight:500;cursor:pointer;background:none;border:1px solid var(--border2);padding:16px 32px;letter-spacing:1px;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-secondary:hover{border-color:var(--blue);color:#fff}
+.hero-trust{display:flex;gap:32px;margin-top:48px}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3)}
+.trust-item svg{width:16px;height:16px;color:var(--blue)}
+.hero-visual{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:480px;z-index:2}
+.dashcam-card{background:rgba(13,27,42,0.9);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(10px)}
+.cam-screen{background:#020810;border-radius:8px;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:16px;border:1px solid var(--border)}
+.cam-screen-road{background:linear-gradient(180deg,#1a2a3a 0%,#0a1628 50%,#050A12 100%);width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.road-lines{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:20px;align-items:center}
+.road-line{width:4px;height:30px;background:rgba(255,255,255,0.3);border-radius:2px}
+.cam-overlay{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start}
+.cam-badge{background:rgba(220,38,38,0.9);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:2px;display:flex;align-items:center;gap:4px}
+.rec-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cam-4k{background:rgba(0,0,0,0.7);color:var(--blue);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.cam-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam-stat{background:rgba(5,10,18,0.8);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.cam-stat-label{font-size:10px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.cam-stat-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--blue)}
+
+/* STATS BAR */
+.stats-bar{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:0 20px;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--blue);line-height:1}
+.stat-label{font-size:13px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+/* PRODUCTS */
+.section{padding:80px 40px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:4px;color:var(--blue);text-transform:uppercase;border:1px solid var(--border2);padding:6px 16px;border-radius:20px;margin-bottom:16px;background:rgba(26,111,212,0.08)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;margin-bottom:12px}
+.section-title span{color:var(--blue)}
+.section-sub{font-size:16px;color:var(--text2);max-width:500px;margin:0 auto}
+
+.filter-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.filter-tab{background:transparent;border:1px solid var(--border);color:var(--text3);padding:8px 20px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.2s}
+.filter-tab.active,.filter-tab:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.3s;position:relative}
+.product-card:hover{border-color:var(--border2);transform:translateY(-6px)}
+.product-badge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:4px;z-index:2}
+.badge-best{background:#1A6FD4;color:#fff}
+.badge-popular{background:#7C3AED;color:#fff}
+.badge-value{background:#059669;color:#fff}
+.badge-new{background:#D97706;color:#fff}
+.product-img{height:200px;background:linear-gradient(135deg,#071526,#0D1B2A);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img-placeholder{width:120px;height:120px;border-radius:50%;background:rgba(26,111,212,0.1);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center}
+.product-img-placeholder svg{width:48px;height:48px;color:var(--blue)}
+.product-body{padding:20px}
+.product-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.product-desc{font-size:13px;color:var(--text3);margin-bottom:12px}
+.product-stars{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.stars{color:#F59E0B;font-size:13px}
+.reviews{font-size:12px;color:var(--text3)}
+.product-features{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:16px}
+.product-feature{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.product-feature::before{content:"✓";color:var(--blue);font-weight:700}
+.product-price{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.price-current{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--blue)}
+.price-old{font-size:16px;color:var(--text3);text-decoration:line-through}
+.price-save{font-size:12px;color:#10B981;font-weight:600}
+.btn-cart{width:100%;background:var(--blue);color:#fff;border:none;padding:12px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;border-radius:6px}
+.btn-cart:hover{background:var(--blue-dark)}
+
+/* FEATURES */
+.features-section{background:var(--bg3);padding:80px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:28px;transition:border-color 0.2s}
+.feature-card:hover{border-color:var(--border2)}
+.feature-icon{width:48px;height:48px;background:rgba(26,111,212,0.1);border:1px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feature-icon svg{width:24px;height:24px;color:var(--blue)}
+.feature-badge{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:8px}
+.feature-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.feature-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border2);border-radius:16px;padding:48px;text-align:center;margin:0 40px}
+.cta-banner h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;margin-bottom:12px}
+.cta-banner p{font-size:16px;color:var(--text2);margin-bottom:32px}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* REVIEWS */
+.reviews-section{padding:80px 40px}
+.reviews-score{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:40px;display:flex;gap:48px;align-items:center;max-width:600px;margin:0 auto 40px}
+.score-big{font-family:'Bebas Neue',sans-serif;font-size:80px;color:var(--text);line-height:1}
+.score-stars{color:#F59E0B;font-size:24px;margin-bottom:4px}
+.score-count{font-size:13px;color:var(--text3)}
+.score-bars{flex:1}
+.score-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.score-bar-label{font-size:12px;color:var(--text3);width:20px}
+.score-bar-track{flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;background:var(--blue);border-radius:3px}
+.score-bar-pct{font-size:12px;color:var(--text3);width:32px;text-align:right}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.reviewer-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.reviewer-name{font-weight:600;font-size:14px}
+.reviewer-location{font-size:12px;color:var(--text3)}
+.review-verified{font-size:11px;color:#10B981;font-weight:600;margin-left:auto}
+.review-stars{color:#F59E0B;font-size:13px;margin-bottom:4px}
+.review-product{font-size:11px;color:var(--blue);font-weight:600;letter-spacing:1px;margin-bottom:8px}
+.review-title{font-weight:600;font-size:14px;margin-bottom:8px}
+.review-text{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* EMAIL */
+.email-section{background:var(--bg3);border-top:1px solid var(--border);padding:60px 40px;text-align:center}
+.email-section h3{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;margin-bottom:8px}
+.email-section p{color:var(--text2);margin-bottom:24px}
+.email-form{display:flex;gap:0;max-width:440px;margin:0 auto}
+.email-input{flex:1;background:var(--bg2);border:1px solid var(--border);color:#fff;padding:14px 20px;font-size:14px;outline:none;border-right:none}
+.email-input:focus{border-color:var(--blue)}
+.email-btn{background:var(--blue);color:#fff;border:none;padding:14px 28px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s}
+.email-btn:hover{background:var(--blue-dark)}
+
+/* FOOTER */
+footer{background:#020810;border-top:1px solid var(--border);padding:60px 40px 32px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:14px;color:var(--text3);line-height:1.7;margin-top:12px;max-width:280px}
+.footer-trust{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.trust-badge{font-size:12px;color:var(--text3)}
+.footer-col h4{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text);margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:var(--text3);text-decoration:none;margin-bottom:8px;transition:color 0.2s}
+.footer-col a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:13px;color:var(--text3)}
+.footer-payments{display:flex;gap:8px;align-items:center}
+.payment-badge{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.hero-visual{display:none}.products-grid{grid-template-columns:repeat(2,1fr)}.features-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:0 20px}.nav-links{display:none}.hero{padding:60px 20px}.hero h1{font-size:56px}.stats-bar{grid-template-columns:repeat(2,1fr)}.section{padding:60px 20px}.products-grid{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}.cta-banner{margin:0 20px}}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  🎉 Spring Sale — Up to 30% off all dashcams! Use code <strong>DRIVE30</strong> at checkout.
+  <a href="#products">Shop Now →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none">
+      <path d="M16 2L28 8v8c0 7-5.5 13-12 14C9.5 29 4 23 4 16V8L16 2z" fill="rgba(26,111,212,0.2)" stroke="#1A6FD4" stroke-width="1.5"/>
+      <circle cx="16" cy="16" r="6" stroke="#1A6FD4" stroke-width="1.5"/>
+      <circle cx="16" cy="16" r="2.5" fill="#1A6FD4"/>
+    </svg>
+    DriveVault
+  </div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#features">Features</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#support">Support</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>New: 4K Ultra HD Series Available</div>
+    <h1>Never Miss a<br>Moment on the <span>Road</span></h1>
+    <p>Professional-grade dashcams with crystal-clear 4K recording, advanced night vision, and intelligent parking mode. Your silent co-pilot for every journey.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Shop Dashcams →</a>
+      <a href="#features" class="btn-secondary">See Features</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        Free Shipping $50+
+      </div>
+      <div class="trust-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        2-Year Warranty
+      </div>
+      <div class="trust-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        30-Day Returns
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="dashcam-card">
+      <div class="cam-screen">
+        <div class="cam-screen-road">
+          <div class="road-lines">
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+            <div class="road-line"></div>
+          </div>
+        </div>
+        <div class="cam-overlay">
+          <div class="cam-badge"><div class="rec-dot"></div> REC</div>
+          <div class="cam-4k">4K HDR</div>
+        </div>
+      </div>
+      <div class="cam-stats">
+        <div class="cam-stat">
+          <div class="cam-stat-label">GPS</div>
+          <div class="cam-stat-val" style="font-size:14px;font-family:'Inter';color:var(--text2)">48.8566° N</div>
+        </div>
+        <div class="cam-stat">
+          <div class="cam-stat-label">Speed</div>
+          <div class="cam-stat-val">65 mph</div>
+        </div>
+        <div class="cam-stat">
+          <div class="cam-stat-label">Model</div>
+          <div class="cam-stat-val" style="font-size:14px;font-family:'Inter'">Pro 4K</div>
+        </div>
+        <div class="cam-stat">
+          <div class="cam-stat-label">Storage</div>
+          <div class="cam-stat-val" style="font-size:16px">128GB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">50K+</div><div class="stat-label">Happy Drivers</div></div>
+  <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+  <div class="stat-item"><div class="stat-num">4K</div><div class="stat-label">Ultra HD Recording</div></div>
+  <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Parking Mode</div></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div class="section-tag">Our Collection</div>
+    <h2 class="section-title">Find Your Perfect <span>Dashcam</span></h2>
+    <p class="section-sub">From budget-friendly to professional-grade, we have the right dashcam for every driver.</p>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active">All</button>
+    <button class="filter-tab">Under €60</button>
+    <button class="filter-tab">€60–€130</button>
+    <button class="filter-tab">€130+</button>
+    <button class="filter-tab">Best Sellers</button>
+  </div>
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-badge badge-value">Great Value</div>
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Mini Dashcam 1080P</div>
+        <div class="product-desc">Compact & Discreet</div>
+        <div class="product-stars"><span class="stars">★★★★☆</span><span class="reviews">(628 reviews)</span></div>
+        <div class="product-features">
+          <div class="product-feature">Full HD 1080P</div>
+          <div class="product-feature">Night Vision</div>
+          <div class="product-feature">G-Sensor</div>
+          <div class="product-feature">Loop Recording</div>
+        </div>
+        <div class="product-price">
+          <span class="price-current">€44.99</span>
+          <span class="price-old">€69.99</span>
+          <span class="price-save">Save €25</span>
+        </div>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-badge badge-best">Best Seller</div>
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">4K Dual Dashcam</div>
+        <div class="product-desc">Front & Rear 1080P</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(383 reviews)</span></div>
+        <div class="product-features">
+          <div class="product-feature">Front & Rear Cam</div>
+          <div class="product-feature">WiFi App Control</div>
+          <div class="product-feature">Night Vision HDR</div>
+          <div class="product-feature">G-Sensor Lock</div>
+        </div>
+        <div class="product-price">
+          <span class="price-current">€119.99</span>
+          <span class="price-old">€169.99</span>
+          <span class="price-save">Save €50</span>
+        </div>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-badge badge-popular">Most Popular</div>
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">4K+2K WiFi Dashcam</div>
+        <div class="product-desc">GPS + Parking Mode</div>
+        <div class="product-stars"><span class="stars">★★★★★</span><span class="reviews">(247 reviews)</span></div>
+        <div class="product-features">
+          <div class="product-feature">4K+2K Dual WiFi</div>
+          <div class="product-feature">GPS Tracking</div>
+          <div class="product-feature">170° Wide Angle</div>
+          <div class="product-feature">Parking Monitor</div>
+        </div>
+        <div class="product-price">
+          <span class="price-current">€99.99</span>
+          <span class="price-old">€149.99</span>
+          <span class="price-save">Save €50</span>
+        </div>
+        <button class="btn-cart">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-header">
+    <div class="section-tag">Why DriveVault</div>
+    <h2 class="section-title">Built for Drivers Who <span>Demand More</span></h2>
+    <p class="section-sub">We don't just sell dashcams — we deliver peace of mind.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div class="feature-badge">IP67 Rated</div>
+      <div class="feature-title">Military-Grade Build</div>
+      <div class="feature-desc">Built to withstand extreme temperatures from -20°C to 70°C, vibration, and daily wear.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
+      <div class="feature-badge">4K @ 60fps</div>
+      <div class="feature-title">Crystal 4K Clarity</div>
+      <div class="feature-desc">Capture every detail in stunning 4K resolution. See license plates and road signs clearly — day or night.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+      <div class="feature-badge">±2m Accuracy</div>
+      <div class="feature-title">Precision GPS Tracking</div>
+      <div class="feature-desc">Built-in GPS logs your exact speed, location, and route. Invaluable for insurance claims and fleet management.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="feature-badge">Always On</div>
+      <div class="feature-title">24/7 Parking Mode</div>
+      <div class="feature-desc">Motion and impact detection keeps recording even when your car is parked. Get instant alerts on your phone.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+      <div class="feature-badge">iOS & Android</div>
+      <div class="feature-title">Seamless App Control</div>
+      <div class="feature-desc">Control your dashcam, view live footage, download clips, and adjust settings from your phone via Wi-Fi.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div>
+      <div class="feature-badge">7-Day Support</div>
+      <div class="feature-title">Expert Support Team</div>
+      <div class="feature-desc">Our dedicated support team is available 7 days a week. Get help with setup, troubleshooting, or warranty claims.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div style="padding:60px 40px">
+  <div class="cta-banner">
+    <h2>Ready to Protect Your Drive?</h2>
+    <p>Join over 50,000 drivers who trust DriveVault. Free shipping on all orders over €50 with our 30-day money-back guarantee.</p>
+    <div class="cta-btns">
+      <a href="#products" class="btn-primary">Shop Now — Free Shipping →</a>
+      <a href="#products" class="btn-secondary">Compare Models</a>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Customer Reviews</div>
+    <h2 class="section-title">Trusted by <span>50,000+ Drivers</span></h2>
+    <p class="section-sub">Real stories from real customers.</p>
+  </div>
+  <div class="reviews-score">
+    <div style="text-align:center">
+      <div class="score-big">4.9</div>
+      <div class="score-stars">★★★★★</div>
+      <div class="score-count">Based on 9,868 reviews</div>
+    </div>
+    <div class="score-bars">
+      <div class="score-bar-row"><span class="score-bar-label">5★</span><div class="score-bar-track"><div class="score-bar-fill" style="width:78%"></div></div><span class="score-bar-pct">78%</span></div>
+      <div class="score-bar-row"><span class="score-bar-label">4★</span><div class="score-bar-track"><div class="score-bar-fill" style="width:15%"></div></div><span class="score-bar-pct">15%</span></div>
+      <div class="score-bar-row"><span class="score-bar-label">3★</span><div class="score-bar-track"><div class="score-bar-fill" style="width:5%"></div></div><span class="score-bar-pct">5%</span></div>
+      <div class="score-bar-row"><span class="score-bar-label">2★</span><div class="score-bar-track"><div class="score-bar-fill" style="width:1%"></div></div><span class="score-bar-pct">1%</span></div>
+      <div class="score-bar-row"><span class="score-bar-label">1★</span><div class="score-bar-track"><div class="score-bar-fill" style="width:1%"></div></div><span class="score-bar-pct">1%</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar">MT</div>
+        <div><div class="reviewer-name">Marcus T.</div><div class="reviewer-location">Austin, TX</div></div>
+        <div class="review-verified">✓ Verified</div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-product">4K Dual Dashcam</div>
+      <div class="review-title">Saved me from a fraudulent insurance claim</div>
+      <div class="review-text">The 4K footage was crystal clear — you could read the license plate and see exactly what happened. Insurance settled in my favor within 48 hours.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:#7C3AED">SK</div>
+        <div><div class="reviewer-name">Sarah K.</div><div class="reviewer-location">Seattle, WA</div></div>
+        <div class="review-verified">✓ Verified</div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-product">4K+2K WiFi Dashcam</div>
+      <div class="review-title">Night vision is absolutely incredible</div>
+      <div class="review-text">I drive rideshare at night and the night vision is unreal. I can see pedestrians and road hazards way before my headlights would normally pick them up.</div>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background:#059669">JR</div>
+        <div><div class="reviewer-name">James R.</div><div class="reviewer-location">Chicago, IL</div></div>
+        <div class="review-verified">✓ Verified</div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-product">Mini Dashcam 1080P</div>
+      <div class="review-title">Tiny but mighty — perfect for my commute</div>
+      <div class="review-text">So small I forget it's there, but the footage is sharp and loop recording works flawlessly. Setup took literally 10 minutes. Highly recommend!</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL -->
+<div class="email-section">
+  <h3>Stay in the Loop</h3>
+  <p>Get exclusive deals, new product alerts, and dashcam tips.</p>
+  <div class="email-form">
+    <input class="email-input" type="email" placeholder="Enter your email...">
+    <button class="email-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="support">
+  <div class="footer-top">
+    <div>
+      <div class="nav-logo">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L28 8v8c0 7-5.5 13-12 14C9.5 29 4 23 4 16V8L16 2z" fill="rgba(26,111,212,0.2)" stroke="#1A6FD4" stroke-width="1.5"/><circle cx="16" cy="16" r="6" stroke="#1A6FD4" stroke-width="1.5"/><circle cx="16" cy="16" r="2.5" fill="#1A6FD4"/></svg>
+        DriveVault
+      </div>
+      <p>Premium dashcams for every driver. Protecting you on every journey.</p>
+      <div class="footer-trust">
+        <div class="trust-badge">🔒 SSL Secured Checkout</div>
+        <div class="trust-badge">📦 Ships Worldwide</div>
+        <div class="trust-badge">⭐ 4.9/5 Rated Brand</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">Mini Dashcam 1080P</a>
+      <a href="#products">4K Dual Dashcam</a>
+      <a href="#products">4K+2K WiFi Dashcam</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Installation Guide</a>
+      <a href="#">Warranty Claims</a>
+      <a href="#">Track Your Order</a>
+      <a href="#">Returns & Refunds</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About DriveVault</a>
+      <a href="#">Press & Media</a>
+      <a href="#">Affiliate Program</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">GDPR Compliance</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 DriveVault. All rights reserved.</div>
+    <div class="footer-payments">
+      <span class="payment-badge">VISA</span>
+      <span class="payment-badge">MC</span>
+      <span class="payment-badge">AMEX</span>
+      <span class="payment-badge">PAYPAL</span>
+      <span class="payment-badge">APPLE PAY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.btn-cart').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const original = this.textContent;
+    this.textContent = '✓ Added to Cart!';
+    this.style.background = '#059669';
+    setTimeout(() => {
+      this.textContent = original;
+      this.style.background = '';
+    }, 2000);
+  });
+});
+</script>
+</body>
+</html>
